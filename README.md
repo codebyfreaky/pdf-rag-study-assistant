@@ -1,44 +1,44 @@
-`pdf-rag-study-assistant` ke liye — file name: **`README.md`** — pura copy-paste:
-
-```markdown
 # PDF RAG Study Assistant
 
-Ask questions about a PDF. The app retrieves the most relevant chunks with embeddings, then answers only from that context (says it doesn't know when the answer isn't there).
+A simple **Retrieval-Augmented Generation (RAG)** system that allows you to ask questions about a PDF document.
 
-## Pipeline
+The system retrieves the most relevant text chunks using embeddings and then generates an answer strictly based on that context.
 
-1. Load PDF text (`pypdf`)
-2. Chunk with overlap (default 100 words, 50 overlap)
-3. Embed chunks with `SentenceTransformers` (`all-MiniLM-L6-v2`)
-4. Retrieve top-k chunks by cosine similarity
-5. Generate an answer with a Groq OpenAI-compatible chat model, grounded on retrieved context
+---
 
-## Stack
+## How it works
 
-- Python 3.10+
-- `pypdf`, `sentence-transformers`, `scikit-learn`, `numpy`
-- `openai` SDK → Groq (`base_url=https://api.groq.com/openai/v1`)
+1. Load PDF and extract text
+2. Split text into chunks with overlap
+3. Create embeddings using `SentenceTransformers`
+4. Retrieve top relevant chunks using cosine similarity
+5. Pass the retrieved context to an LLM to generate the final answer
+
+---
+
+## Tech Stack
+
+- Python
+- `pypdf`
+- `sentence-transformers`
+- `scikit-learn`
+- `openai` (used with Groq API)
+
+---
 
 ## Setup
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install pypdf openai sentence-transformers scikit-learn numpy
-export GROQ_API_KEY="your_key_here"
 ```
 
-Put a sample PDF at `pdf/python.pdf` (or change the path in `main()`).
+Set your API key:
 
-**Never commit API keys.** Load the key from the environment:
-
-```python
-import os
-client = OpenAI(
-    api_key=os.environ["GROQ_API_KEY"],
-    base_url="https://api.groq.com/openai/v1",
-)
+```bash
+export GROQ_API_KEY="your_api_key_here"
 ```
+
+---
 
 ## Run
 
@@ -46,34 +46,34 @@ client = OpenAI(
 python main.py
 ```
 
-Type a question, or `exit` to quit. The CLI prints the answer and retrieval scores.
+---
 
-## Repo layout
+## Project Structure
 
 ```
 pdf-rag-study-assistant/
-  main.py
-  mini_rag_eval.py
-  semantic_search.py
-  pdf/
-    python.pdf
-  README.md
-  requirements.txt
-  .gitignore
+├── main.py
+├── pdf_chatboot.py
+├── retrive.py
+├── sementic_search_app.py
+├── Ai_asissstent.py
+└── README.md
 ```
 
-## Interview talking points
+---
 
-- RAG vs fine-tuning
-- Chunking + overlap tradeoffs
-- Dense retrieval (embeddings + cosine similarity)
-- Grounding / “I don’t know” behavior
+## What I learned
 
-## Limits & next steps
+- How RAG works end-to-end
+- Importance of chunking and overlap
+- Using embeddings for semantic search
+- Grounding LLM responses to reduce hallucinations
 
-- Try better chunking (page-aware / recursive)
-- Add a small eval set (answerable vs out-of-scope)
-- Optional Streamlit/Gradio UI for demos
-```
+---
 
-Commit ke baad bolo **“main.py do”** — cleaned code (bina API key) bhej dunga.
+## Future Improvements
+
+- Better chunking strategy
+- Add evaluation for retrieval quality
+- Build a simple UI (Streamlit / Gradio)
+- Support multiple documents
